@@ -54,8 +54,11 @@ namespace FolderCustomizer
                             items = sr.ReadToEnd().Split(new[] { "\r\n", "\n", "\r" }, StringSplitOptions.None);
                         }
                     }
+                    List<string> item_list = items.ToList();
+                    item_list.Sort();
+
                     var dialog = new CommentDialog();
-                    dialog.ComboBoxItems = items;
+                    dialog.ComboBoxItems = item_list.ToArray();
                     dialog.ComboBoxText = ini[".ShellClassInfo"]["InfoTip"];
                     var result = dialog.ShowDialog();
                     if (result != System.Windows.Forms.DialogResult.OK)
@@ -63,7 +66,6 @@ namespace FolderCustomizer
                     var comment = dialog.GetInputText();
                     ini[".ShellClassInfo"]["InfoTip"] = comment;
 
-                    List<string> item_list = items.ToList();
                     if (!string.IsNullOrWhiteSpace(comment))
                     {
                         if (item_list.Contains(comment))
