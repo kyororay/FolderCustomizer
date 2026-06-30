@@ -74,7 +74,7 @@ namespace FolderCustomizer
                         else
                         {
                             item_list.Insert(0, comment);
-                            int max_comment = 20; //コメントの記憶数上限
+                            int max_comment = 30; //コメントの記憶数上限
                             if (item_list.Count > max_comment)
                                 item_list.RemoveRange(max_comment, item_list.Count - max_comment);
                         }
