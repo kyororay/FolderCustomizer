@@ -74,8 +74,9 @@ namespace FolderCustomizer
                         else
                         {
                             item_list.Insert(0, comment);
-                            if (item_list.Count > 9)
-                                item_list.RemoveRange(9, item_list.Count - 9);
+                            int max_comment = 20; //コメントの記憶数上限
+                            if (item_list.Count > max_comment)
+                                item_list.RemoveRange(max_comment, item_list.Count - max_comment);
                         }
                     }
                     using (var sw = new StreamWriter(path, false, Encoding.GetEncoding("Shift_JIS")))
@@ -116,8 +117,8 @@ namespace FolderCustomizer
                 Console.WriteLine(ex.StackTrace);
             }
 
-            Console.Write("\nPress <Enter> to exit... ");
-            while (Console.ReadKey().Key != ConsoleKey.Enter) { }
+            //Console.Write("\nPress <Enter> to exit... ");
+            //while (Console.ReadKey().Key != ConsoleKey.Enter) { }
         }
     }
 }
