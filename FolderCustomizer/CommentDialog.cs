@@ -46,7 +46,7 @@ namespace FolderCustomizer
 
         private void Dialog_Load(object sender, EventArgs e)
         {
-
+            this.comboBox1.Select();
         }
     }
 }
