@@ -3,9 +3,14 @@
 Windowsフォルダーのコメント、アイコンを設定するプログラム
 
 
-使用方法
+下準備
 ---------
 FolderCustomizer.regを使用してレジストリ登録  
-※commandのパスは適宜変更すること
+FolderCustomizer_CommentOnly.regはコメント編集のみ  
 
+コンピューター\HKEY_CLASSES_ROOT\Directory\shell\FolderCustomizer
+にキーが追加されるので、commandのパスを適宜変更する
+
+使用方法
+---------
 設定したいフォルダーを右クリック⇒フォルダーのカスタマイズ
